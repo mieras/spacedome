@@ -26,4 +26,6 @@ npm-debug.log*
 
 
 # interne documenten (mails, plan): alleen lokaal, de repo is publiek
-docs/
+# Lokale plannen; alleen de handleiding (tabblad in de Studio) staat in git.
+docs/*
+!docs/handleiding.md
