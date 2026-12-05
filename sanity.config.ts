@@ -11,6 +11,10 @@ import { blockContent, simpleBlockContent } from './schema/objects/blockContent'
 import { structure } from './schema/structure';
 import { resolve } from './src/lib/sanity/resolve';
 import { standaardTaal, talen } from './src/lib/talen';
+// Tabblad Handleiding (_standards/SANITY.md §7): eerst de Space Dome-tekst, dan de algemene uitleg.
+import { handleiding } from './src/lib/sanity/handleiding/handleiding';
+import algemeen from './src/lib/sanity/handleiding/algemeen.md?raw';
+import site from './docs/handleiding.md?raw';
 
 // Vite (Studio in Astro) kent import.meta.env; de Sanity CLI (typegen) niet: daarom de vaste terugval.
 const env = (import.meta as { env?: Record<string, string | undefined> }).env ?? {};
@@ -39,6 +43,7 @@ export default defineConfig({
       languageDisplay: 'titleOnly',
       buttonLocations: ['field'],
     }),
+    handleiding({ inhoud: [site, algemeen] }),
     visionTool({ defaultApiVersion: '2025-01-01' }),
   ],
   schema: {

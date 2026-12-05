@@ -7,6 +7,10 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ## [Unreleased]
 
+### Toegevoegd
+- Tabblad **Handleiding** in de Studio (`/admin/handleiding`): de Space Dome-handleiding (`docs/handleiding.md`) met daaronder de algemene uitleg uit `_standards` (SANITY.md §7). `docs/` blijft genegeerd, behalve de handleiding
+
+### Gewijzigd
 - Instagram heet nu @spacedome.fm: fallback in `src/settings.ts` bijgewerkt (Sanity-instellingen al aangepast).
 
 ## [2026-11-14]
