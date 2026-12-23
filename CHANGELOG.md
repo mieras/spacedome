@@ -14,6 +14,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Instagram heet nu @spacedome.fm: fallback in `src/settings.ts` bijgewerkt (Sanity-instellingen al aangepast).
 - Netlify slaat merges naar `staging` en `main` niet meer over: de `ignore`-regel in `netlify.toml` vergelijkt met `HEAD^` in plaats van `$CACHED_COMMIT_REF` (de vorige build, meestal de deploy preview van dezelfde code). Volgens `_standards/DEPLOY.md`.
 
+### Beveiliging
+- `SANITY_API_READ_TOKEN` en `SANITY_WEBHOOK_SECRET` worden pas op de server uitgelezen (`getSecret()` uit `astro:env/server`), zodat de waarde niet meer in de serverbundel staat.
+
 ## [2026-11-14]
 
 ### Toegevoegd

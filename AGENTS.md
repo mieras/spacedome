@@ -13,6 +13,7 @@ Lees eerst `README.md` voor context, `CHANGELOG.md` voor recente wijzigingen en 
 - Branchnamen: `feat/…`, `fix/…`, `chore/…`, `docs/…`.
 - Commit nooit `.env`-bestanden of tokens. Nieuwe variabelen: naam toevoegen aan `.env.example` en de README-tabel.
 - Variabelen met `PUBLIC_` komen in de browser terecht: nooit voor tokens.
+- Geheimen (tokens, webhook-secrets) lees je met `getSecret()` uit `astro:env/server`, niet met `import.meta.env`: dan komt de waarde letterlijk in de serverbundel.
 
 ## Documentatie bijhouden (verplicht)
 - Elke wijziging die je commit: voeg een regel toe onder `## [Unreleased]` in `CHANGELOG.md`.
