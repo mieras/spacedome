@@ -13,6 +13,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ### Gewijzigd
 - Instagram heet nu @spacedome.fm: fallback in `src/settings.ts` bijgewerkt (Sanity-instellingen al aangepast).
 
+### Beveiliging
+- `SANITY_API_READ_TOKEN` en `SANITY_WEBHOOK_SECRET` worden pas op de server uitgelezen (`getSecret()` uit `astro:env/server`), zodat de waarde niet meer in de serverbundel staat.
+
 ## [2026-11-14]
 
 ### Toegevoegd

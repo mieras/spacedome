@@ -5,10 +5,11 @@
 import { purgeCache } from '@netlify/cache';
 import { isValidSignature, SIGNATURE_HEADER_NAME } from '@sanity/webhook';
 import type { APIRoute } from 'astro';
+import { getSecret } from 'astro:env/server';
 import { CACHE_TAG } from '../../lib/sanity/cache';
 
 export const POST: APIRoute = async ({ request }) => {
-  const secret = import.meta.env.SANITY_WEBHOOK_SECRET;
+  const secret = getSecret('SANITY_WEBHOOK_SECRET');
   if (!secret) return new Response('SANITY_WEBHOOK_SECRET ontbreekt', { status: 500 });
 
   const body = await request.text();

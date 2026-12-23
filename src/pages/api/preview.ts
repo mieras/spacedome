@@ -1,11 +1,12 @@
 // Zet de preview-cookie. Alleen de Presentation tool kan dit aanroepen (met een geldig preview-secret).
 import { validatePreviewUrl } from '@sanity/preview-url-secret';
 import type { APIRoute } from 'astro';
+import { getSecret } from 'astro:env/server';
 import { sanityClient } from 'sanity:client';
 import { PREVIEW_COOKIE, PREVIEW_MAX_AGE, createPreviewCookieValue } from '../../lib/sanity/visual-editing';
 
 export const GET: APIRoute = async ({ request, cookies, redirect }) => {
-  const token = import.meta.env.SANITY_API_READ_TOKEN;
+  const token = getSecret('SANITY_API_READ_TOKEN');
   if (!token) return new Response('SANITY_API_READ_TOKEN ontbreekt', { status: 500 });
 
   const { isValid, redirectTo = '/' } = await validatePreviewUrl(sanityClient.withConfig({ token }), request.url);
